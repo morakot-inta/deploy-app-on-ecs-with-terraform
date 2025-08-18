@@ -41,6 +41,7 @@ module "alb" {
 
   vpc_id  = module.vpc.vpc_id
   subnets = module.vpc.public_subnets
+  enable_deletion_protection = false
 
   security_group_ingress_rules = {
     all_http = {
@@ -85,8 +86,8 @@ module "alb" {
         message_body = "alb-02 Service is unavailable"
         status_code  = "503"
       }
-
     }
+    
   }
 
   ################################################################################
@@ -102,6 +103,8 @@ module "alb" {
       create_attachment         = false
     }
   }
+
+  depends_on = [ module.vpc ]
 }
 
 module "ecs_cluster" {
